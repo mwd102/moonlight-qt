@@ -406,7 +406,7 @@ CenteredGridView {
         id: showPcDetailsDialog
         property string pcDetails : "";
         text: showPcDetailsDialog.pcDetails
-        imageSrc: "qrc:/res/baseline-help_outline-24px.svg"
+        imageSrc: "qrc:/res/help_FILL0_wght700_GRAD200_opsz48.svg"
         standardButtons: Dialog.Ok
     }
 
