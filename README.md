@@ -1,38 +1,62 @@
-# Moonlight PC — mwd102 opinionated build
+<div align="center">
 
-> **This is a personal, opinionated fork of [moonlight-qt](https://github.com/moonlight-stream/moonlight-qt).**
-> Upstream has been slow to cut releases, so this fork bundles a curated set of useful community
-> pull requests plus a few of my own changes, built for **Apple Silicon macOS**. Version strings
-> carry a `-mwd102` suffix (e.g. `6.1.0-mwd102`) so you can tell it apart from official builds.
->
-> **Releases are unsigned and Apple Silicon (arm64) only.** On first launch, right-click the app →
-> **Open** to get past Gatekeeper. Everything not listed below tracks upstream — the original
+# 🌙 Moonlight PC · `mwd102` build
+
+**An opinionated [Moonlight](https://github.com/moonlight-stream/moonlight-qt) for Apple Silicon Macs**
+
+A curated set of useful community pull requests plus a few of my own tweaks —
+packaged because upstream rarely cuts releases.
+
+[![Latest release](https://img.shields.io/github/v/release/mwd102/moonlight-qt?include_prereleases&sort=semver&label=release&color=5c6bc0)](https://github.com/mwd102/moonlight-qt/releases)
+[![Downloads](https://img.shields.io/github/downloads/mwd102/moonlight-qt/total?color=5c6bc0)](https://github.com/mwd102/moonlight-qt/releases)
+[![Platform](https://img.shields.io/badge/platform-macOS%20·%20Apple%20Silicon-000000?logo=apple&logoColor=white)](#-install)
+[![Fork of](https://img.shields.io/badge/fork%20of-moonlight--qt-444)](https://github.com/moonlight-stream/moonlight-qt)
+[![License](https://img.shields.io/github/license/mwd102/moonlight-qt?color=5c6bc0)](LICENSE)
+
+</div>
+
+> [!NOTE]
+> This is a personal fork. Releases are **unsigned and Apple Silicon (arm64) only** — on first launch,
+> **right-click the app → Open** to get past Gatekeeper. Versions carry a `-mwd102` suffix so they're
+> easy to tell apart from official builds. Everything not listed below tracks upstream; the original
 > project README follows.
 
-## What this build adds on top of upstream
+## ✨ What this build adds
 
 **My own changes**
-- **Prefer AV1 in Automatic codec mode** when a hardware AV1 decoder is present (e.g. M3/M4/M5 Macs),
+
+- 🎬 **Prefer AV1 in Automatic codec mode** when a hardware AV1 decoder is present (M3 / M4 / M5 Macs)
   instead of always falling back to HEVC. Manual codec selection is unchanged.
-- Made **"Unlock bitrate limit"** actually usable — it now raises the ceiling immediately
-  (defaults to 500 Mbps) with a 500 Mbps / 1 Gbps / 2 Gbps selector.
-- Fixed a missing help icon on the PC view.
+- 📈 **Usable "Unlock bitrate limit"** — raises the ceiling immediately (defaults to 500 Mbps), with a
+  500 Mbps / 1 Gbps / 2 Gbps selector.
+- 🩹 Fixed a missing help icon on the PC view.
 
 **Incorporated community pull requests**
-- HTTP wake as an alternative to Wake-on-LAN, ideal for Tailscale/VPN ([#1770](https://github.com/moonlight-stream/moonlight-qt/pull/1770))
-- Per-profile settings with a quick-switch selector ([#1780](https://github.com/moonlight-stream/moonlight-qt/pull/1780))
-- Configurable maximum bitrate ([#1859](https://github.com/moonlight-stream/moonlight-qt/pull/1859))
-- Configurable SDL audio queue threshold — fixes audio crackle on Wi-Fi Macs ([#1853](https://github.com/moonlight-stream/moonlight-qt/pull/1853))
-- Custom window size in windowed mode ([#1642](https://github.com/moonlight-stream/moonlight-qt/pull/1642))
-- Opt-in idle timeout / auto-disconnect ([#1809](https://github.com/moonlight-stream/moonlight-qt/pull/1809))
-- Setting to swap the Win/Alt (⌘) keys ([#1078](https://github.com/moonlight-stream/moonlight-qt/pull/1078))
-- Outline on stream-overlay text for readability ([#1887](https://github.com/moonlight-stream/moonlight-qt/pull/1887))
-- Brazilian ABNT2 keyboard `/?` key fix ([#1846](https://github.com/moonlight-stream/moonlight-qt/pull/1846))
-- Controller-name sanitization to prevent a Qt rendering crash ([#1768](https://github.com/moonlight-stream/moonlight-qt/pull/1768))
-- Material Icons for consistent UI iconography ([#1194](https://github.com/moonlight-stream/moonlight-qt/pull/1194))
-- Updated bundled controller database / SDL_GameControllerDB ([#1908](https://github.com/moonlight-stream/moonlight-qt/pull/1908))
 
-The design/spec for the AV1 change lives in [`docs/superpowers/specs/`](docs/superpowers/specs/).
+| PR | What it adds |
+| --- | --- |
+| [#1770](https://github.com/moonlight-stream/moonlight-qt/pull/1770) | HTTP wake as an alternative to Wake-on-LAN (ideal for Tailscale / VPN) |
+| [#1780](https://github.com/moonlight-stream/moonlight-qt/pull/1780) | Per-profile settings with a quick-switch selector |
+| [#1859](https://github.com/moonlight-stream/moonlight-qt/pull/1859) | Configurable maximum bitrate |
+| [#1853](https://github.com/moonlight-stream/moonlight-qt/pull/1853) | Configurable SDL audio queue threshold — fixes audio crackle on Wi-Fi Macs |
+| [#1642](https://github.com/moonlight-stream/moonlight-qt/pull/1642) | Custom window size in windowed mode |
+| [#1809](https://github.com/moonlight-stream/moonlight-qt/pull/1809) | Opt-in idle timeout / auto-disconnect |
+| [#1078](https://github.com/moonlight-stream/moonlight-qt/pull/1078) | Setting to swap the Win / Alt (⌘) keys |
+| [#1887](https://github.com/moonlight-stream/moonlight-qt/pull/1887) | Outline on stream-overlay text for readability |
+| [#1846](https://github.com/moonlight-stream/moonlight-qt/pull/1846) | Brazilian ABNT2 keyboard `/?` key fix |
+| [#1768](https://github.com/moonlight-stream/moonlight-qt/pull/1768) | Controller-name sanitization to prevent a Qt rendering crash |
+| [#1194](https://github.com/moonlight-stream/moonlight-qt/pull/1194) | Material Icons for consistent UI iconography |
+| [#1908](https://github.com/moonlight-stream/moonlight-qt/pull/1908) | Updated bundled controller database (SDL_GameControllerDB) |
+
+> The design/spec for the AV1 change lives in [`docs/superpowers/specs/`](docs/superpowers/specs/).
+
+## 📦 Install
+
+1. Download the latest `.dmg` from [**Releases**](https://github.com/mwd102/moonlight-qt/releases).
+2. Open it and drag **Moonlight** to your Applications folder.
+3. First launch only: **right-click → Open** (the build is unsigned).
+
+> Requires an **Apple Silicon** Mac (M1 or newer).
 
 ---
 
