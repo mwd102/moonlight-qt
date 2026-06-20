@@ -143,6 +143,8 @@ public:
     Q_PROPERTY(bool reverseScrollDirection MEMBER reverseScrollDirection NOTIFY reverseScrollDirectionChanged)
     Q_PROPERTY(bool swapFaceButtons MEMBER swapFaceButtons NOTIFY swapFaceButtonsChanged)
     Q_PROPERTY(bool keepAwake MEMBER keepAwake NOTIFY keepAwakeChanged)
+    Q_PROPERTY(bool inactivityTimeoutEnabled MEMBER inactivityTimeoutEnabled NOTIFY inactivityTimeoutEnabledChanged)
+    Q_PROPERTY(int inactivityTimeoutMinutes MEMBER inactivityTimeoutMinutes NOTIFY inactivityTimeoutMinutesChanged)
     Q_PROPERTY(CaptureSysKeysMode captureSysKeysMode MEMBER captureSysKeysMode NOTIFY captureSysKeysModeChanged)
     Q_PROPERTY(Language language MEMBER language NOTIFY languageChanged)
     Q_PROPERTY(int windowWidth MEMBER windowWidth NOTIFY windowWidthChanged)
@@ -179,6 +181,8 @@ public:
     bool reverseScrollDirection;
     bool swapFaceButtons;
     bool keepAwake;
+    bool inactivityTimeoutEnabled;
+    int inactivityTimeoutMinutes;
     int packetSize;
     AudioConfig audioConfig;
     VideoCodecConfig videoCodecConfig;
@@ -229,6 +233,8 @@ signals:
     void swapFaceButtonsChanged();
     void captureSysKeysModeChanged();
     void keepAwakeChanged();
+    void inactivityTimeoutEnabledChanged();
+    void inactivityTimeoutMinutesChanged();
     void languageChanged();
     void windowWidthChanged();
     void windowHeightChanged();
