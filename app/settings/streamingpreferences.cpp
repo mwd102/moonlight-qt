@@ -292,7 +292,7 @@ void StreamingPreferences::loadFromSettings(QSettings& settings, const QString& 
     enableYUV444 = readValue(SER_YUV444, false).toBool();
     bitrateKbps = readValue(SER_BITRATE, getDefaultBitrate(width, height, fps, enableYUV444)).toInt();
     unlockBitrate = readValue(SER_UNLOCK_BITRATE, false).toBool();
-    bitrateMax = readValue(SER_BITRATE_MAX, 150000).toInt();
+    bitrateMax = readValue(SER_BITRATE_MAX, 500000).toInt();
     autoAdjustBitrate = readValue(SER_AUTOADJUSTBITRATE, true).toBool();
     enableVsync = readValue(SER_VSYNC, true).toBool();
     gameOptimizations = readValue(SER_GAMEOPTS, true).toBool();

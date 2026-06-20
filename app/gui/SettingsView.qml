@@ -2156,7 +2156,22 @@ Flickable {
                             ListElement { text: "1 Gbps"; value: 1000000 }
                             ListElement { text: "2 Gbps"; value: 2000000 }
                         }
-                        Component.onCompleted: recalculateWidth()
+                        Component.onCompleted: {
+                            // Reflect the persisted maximum; snap legacy/unknown values to the first option
+                            var idx = -1
+                            for (var i = 0; i < model.count; i++) {
+                                if (model.get(i).value === StreamingPreferences.bitrateMax) {
+                                    idx = i
+                                    break
+                                }
+                            }
+                            if (idx < 0) {
+                                idx = 0
+                                StreamingPreferences.bitrateMax = model.get(0).value
+                            }
+                            currentIndex = idx
+                            recalculateWidth()
+                        }
                         onActivated: {
                             if (unlockBitrate.checked) {
                                 StreamingPreferences.bitrateMax = model.get(currentIndex).value
