@@ -808,41 +808,30 @@ bool Session::initialize(QQuickWindow* qtWindow)
             }
         }
 
-        // Deprioritize AV1 unless we can't hardware decode HEVC, and have HDR enabled
-        // or we're on Windows or a non-x86 Linux/BSD.
+        // Prefer AV1 whenever we can hardware decode it. We probe for a hardware AV1
+        // decoder at the actual stream parameters and only deprioritize AV1 when no
+        // hardware AV1 decoder is available.
         //
-        // Normally, we'd assume hardware that can't decode HEVC definitely can't decode
-        // AV1 either, and we wouldn't even bother probing for AV1 support. However, some
-        // Windows business systems have HEVC support disabled in firmware from the factory,
-        // yet they can still decode AV1 in hardware. To avoid falling back to H.264 on
-        // these systems, we don't deprioritize AV1. This firmware-based HEVC licensing
-        // behavior seems to be unique to Windows, and Linux on the same system is able
-        // to decode HEVC in hardware normally using VAAPI.
+        // The one exception we preserve: HDR with software decoding where HEVC also has
+        // no hardware decoder. In that case AV1 (dav1d) is faster than FFmpeg's HEVC
+        // software decoder, so we keep AV1 prioritized.
+        //
+        // Driving this purely off actual decoder availability also preserves the
+        // previously special-cased systems that can hardware decode AV1 but not HEVC
+        // (e.g. Windows PCs with HEVC disabled in firmware from the factory, or SoCs
+        // like RK3588 with incomplete V4L2 HEVC support): those report a hardware AV1
+        // decoder, so AV1 stays prioritized for them too.
         // https://www.reddit.com/r/GeForceNOW/comments/1omsckt/psa_be_wary_of_purchasing_dell_computers_with/
-        //
-        // Some embedded Linux platforms have incomplete V4L2 decoding support which can
-        // lead to unusual cases where a system might support H.264 and AV1 but not HEVC,
-        // even if the underlying hardware supports all three. RK3588 is an example of
-        // such a SoC. To handle this situation, we will also probe for AV1 if we're on
-        // a non-x86 non-macOS UNIX system.
-        //
-        // We want to keep AV1 at the top of the list for HDR with software decoding
-        // because dav1d is higher performance than FFmpeg's HEVC software decoder.
-        if (hevcDA == DecoderAvailability::Hardware
-#if !defined(Q_OS_WIN32) && (!(defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)) || defined(Q_PROCESSOR_X86))
-            || !m_Preferences->enableHdr
-#endif
-            ) {
-            m_SupportedVideoFormats.deprioritizeByMask(VIDEO_FORMAT_MASK_AV1);
-        }
-        else if (!m_Preferences->enableHdr &&
-                   getDecoderAvailability(testWindow,
-                                          m_Preferences->videoDecoderSelection,
-                                          m_Preferences->enableYUV444 ? VIDEO_FORMAT_AV1_HIGH8_444 : VIDEO_FORMAT_AV1_MAIN8,
-                                          m_StreamConfig.width,
-                                          m_StreamConfig.height,
-                                          m_StreamConfig.fps) != DecoderAvailability::Hardware) {
-            m_SupportedVideoFormats.deprioritizeByMask(VIDEO_FORMAT_MASK_AV1);
+        auto av1DA = getDecoderAvailability(testWindow,
+                                            m_Preferences->videoDecoderSelection,
+                                            m_Preferences->enableYUV444 ? VIDEO_FORMAT_AV1_HIGH8_444 : VIDEO_FORMAT_AV1_MAIN8,
+                                            m_StreamConfig.width,
+                                            m_StreamConfig.height,
+                                            m_StreamConfig.fps);
+        if (av1DA != DecoderAvailability::Hardware) {
+            if (!(m_Preferences->enableHdr && hevcDA != DecoderAvailability::Hardware)) {
+                m_SupportedVideoFormats.deprioritizeByMask(VIDEO_FORMAT_MASK_AV1);
+            }
         }
 
 #ifdef Q_OS_DARWIN
