@@ -147,6 +147,8 @@ public:
     Q_PROPERTY(bool keepAwake MEMBER keepAwake NOTIFY keepAwakeChanged)
     Q_PROPERTY(bool inactivityTimeoutEnabled MEMBER inactivityTimeoutEnabled NOTIFY inactivityTimeoutEnabledChanged)
     Q_PROPERTY(int inactivityTimeoutMinutes MEMBER inactivityTimeoutMinutes NOTIFY inactivityTimeoutMinutesChanged)
+    Q_PROPERTY(int audioPlaybackThresholdMs MEMBER audioPlaybackThresholdMs NOTIFY audioPlaybackThresholdMsChanged)
+    Q_PROPERTY(int audioDropThresholdMs MEMBER audioDropThresholdMs NOTIFY audioDropThresholdMsChanged)
     Q_PROPERTY(CaptureSysKeysMode captureSysKeysMode MEMBER captureSysKeysMode NOTIFY captureSysKeysModeChanged)
     Q_PROPERTY(Language language MEMBER language NOTIFY languageChanged)
     Q_PROPERTY(int windowWidth MEMBER windowWidth NOTIFY windowWidthChanged)
@@ -187,6 +189,8 @@ public:
     bool keepAwake;
     bool inactivityTimeoutEnabled;
     int inactivityTimeoutMinutes;
+    int audioPlaybackThresholdMs;
+    int audioDropThresholdMs;
     int packetSize;
     AudioConfig audioConfig;
     VideoCodecConfig videoCodecConfig;
@@ -241,6 +245,8 @@ signals:
     void keepAwakeChanged();
     void inactivityTimeoutEnabledChanged();
     void inactivityTimeoutMinutesChanged();
+    void audioPlaybackThresholdMsChanged();
+    void audioDropThresholdMsChanged();
     void languageChanged();
     void windowWidthChanged();
     void windowHeightChanged();
@@ -253,4 +259,3 @@ private:
 
     QQmlEngine* m_QmlEngine;
 };
-

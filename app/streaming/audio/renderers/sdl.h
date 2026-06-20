@@ -6,7 +6,7 @@
 class SdlAudioRenderer : public IAudioRenderer
 {
 public:
-    SdlAudioRenderer();
+    explicit SdlAudioRenderer(int audioPlaybackThresholdMs = 30, int audioDropThresholdMs = 30);
 
     virtual ~SdlAudioRenderer();
 
@@ -21,6 +21,9 @@ public:
 private:
     SDL_AudioDeviceID m_AudioDevice;
     void* m_AudioBuffer;
-    Uint32 m_FrameSize;
-    Uint32 m_FrameDurationMs;
+    int m_FrameSize;
+    int m_BytesPerMs;
+    int m_AudioPlaybackThresholdMs;
+    int m_AudioDropThresholdMs;
+    bool m_WaitingForPlaybackThreshold;
 };
