@@ -1,3 +1,41 @@
+# Moonlight PC — mwd102 opinionated build
+
+> **This is a personal, opinionated fork of [moonlight-qt](https://github.com/moonlight-stream/moonlight-qt).**
+> Upstream has been slow to cut releases, so this fork bundles a curated set of useful community
+> pull requests plus a few of my own changes, built for **Apple Silicon macOS**. Version strings
+> carry a `-mwd102` suffix (e.g. `6.1.0-mwd102`) so you can tell it apart from official builds.
+>
+> **Releases are unsigned and Apple Silicon (arm64) only.** On first launch, right-click the app →
+> **Open** to get past Gatekeeper. Everything not listed below tracks upstream — the original
+> project README follows.
+
+## What this build adds on top of upstream
+
+**My own changes**
+- **Prefer AV1 in Automatic codec mode** when a hardware AV1 decoder is present (e.g. M3/M4/M5 Macs),
+  instead of always falling back to HEVC. Manual codec selection is unchanged.
+- Made **"Unlock bitrate limit"** actually usable — it now raises the ceiling immediately
+  (defaults to 500 Mbps) with a 500 Mbps / 1 Gbps / 2 Gbps selector.
+- Fixed a missing help icon on the PC view.
+
+**Incorporated community pull requests**
+- HTTP wake as an alternative to Wake-on-LAN, ideal for Tailscale/VPN ([#1770](https://github.com/moonlight-stream/moonlight-qt/pull/1770))
+- Per-profile settings with a quick-switch selector ([#1780](https://github.com/moonlight-stream/moonlight-qt/pull/1780))
+- Configurable maximum bitrate ([#1859](https://github.com/moonlight-stream/moonlight-qt/pull/1859))
+- Configurable SDL audio queue threshold — fixes audio crackle on Wi-Fi Macs ([#1853](https://github.com/moonlight-stream/moonlight-qt/pull/1853))
+- Custom window size in windowed mode ([#1642](https://github.com/moonlight-stream/moonlight-qt/pull/1642))
+- Opt-in idle timeout / auto-disconnect ([#1809](https://github.com/moonlight-stream/moonlight-qt/pull/1809))
+- Setting to swap the Win/Alt (⌘) keys ([#1078](https://github.com/moonlight-stream/moonlight-qt/pull/1078))
+- Outline on stream-overlay text for readability ([#1887](https://github.com/moonlight-stream/moonlight-qt/pull/1887))
+- Brazilian ABNT2 keyboard `/?` key fix ([#1846](https://github.com/moonlight-stream/moonlight-qt/pull/1846))
+- Controller-name sanitization to prevent a Qt rendering crash ([#1768](https://github.com/moonlight-stream/moonlight-qt/pull/1768))
+- Material Icons for consistent UI iconography ([#1194](https://github.com/moonlight-stream/moonlight-qt/pull/1194))
+- Updated bundled controller database / SDL_GameControllerDB ([#1908](https://github.com/moonlight-stream/moonlight-qt/pull/1908))
+
+The design/spec for the AV1 change lives in [`docs/superpowers/specs/`](docs/superpowers/specs/).
+
+---
+
 # Moonlight PC
 
 [Moonlight PC](https://moonlight-stream.org) is an open source PC client for NVIDIA GameStream and [Sunshine](https://github.com/LizardByte/Sunshine).
